@@ -1,9 +1,6 @@
 ---
 name: chiefdelphi
-description: >-
-  Research FRC mechanical and design questions on Chief Delphi using the
-  chiefdelphi MCP. Use when the user asks what teams are doing, how to design
-  or build a mechanism, or to look something up on Chief Delphi or Open Alliance.
+description: Call for Chief Delphi or Open Alliance lookup.
 ---
 
 # Chief Delphi research

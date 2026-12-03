@@ -1,6 +1,6 @@
 ---
 name: handoff
-description: Compact the current conversation into a handoff document for another agent to pick up.
+description: Call when handing this conversation off to another agent.
 argument-hint: "What will the next session be used for?"
 ---
 

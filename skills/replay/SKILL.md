@@ -1,6 +1,6 @@
 ---
 name: replay
-description: Use when asked to replay an FRC log file through the robot code, re-run a real-world or simulation .wpilog deterministically, regenerate AdvantageKit outputs, or compare recorded outputs against recomputed ones. Trigger on: "/replay", "replay the log", "run replay", "deterministic replay", "re-run this log", "replay this match".
+description: Call to replay a .wpilog through robot code.
 ---
 
 # Replay — AdvantageKit Deterministic Log Replay

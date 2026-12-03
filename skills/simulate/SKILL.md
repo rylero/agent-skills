@@ -1,6 +1,6 @@
 ---
 name: simulate
-description: Use when asked to simulate the FRC robot, test behavior in simulation, analyze robot performance without hardware, or run auto/teleop in a virtual environment. Trigger on: "/simulate", "run the sim", "test in simulation", "simulate auto", "simulate teleop", "run simulation".
+description: Call to simulate the FRC robot without hardware.
 ---
 
 # Simulate — FRC Robot Simulation with ClaudeScope

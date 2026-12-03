@@ -1,6 +1,6 @@
 ---
 name: frc-code-quality
-description: Rules for writing and reviewing FRC robot code — tests, subsystems, IO, coordinators. Use when writing or reviewing a subsystem, an IO class, a test, a state machine/coordinator, when choosing a sim/test substitute, or when deciding what is worth testing. Distilled doctrine; deep reasoning lives in references/. Do not assume a specific repo — infer from the open workspace or ask.
+description: Call when writing or reviewing FRC robot code.
 ---
 
 # FRC Code Quality

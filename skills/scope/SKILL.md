@@ -1,10 +1,6 @@
 ---
 name: scope
-description: >
-  Use ClaudeScope to analyze FRC robot .wpilog files or query live NetworkTables.
-  Invoke when the user asks to analyze a log file, query robot data, check field values,
-  find time ranges, compute statistics, or investigate robot performance from telemetry.
-  Trigger on: "analyze log", "load wpilog", "check NT", "query robot data", "/scope".
+description: Call to analyze a .wpilog or query live NetworkTables.
 ---
 
 # ClaudeScope — AI Agent Guide

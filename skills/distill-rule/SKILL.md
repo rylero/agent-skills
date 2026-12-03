@@ -1,12 +1,6 @@
 ---
 name: distill-rule
-description: >-
-  Distills an FRC robot Failure description or telemetry field into a tuned
-  Penguin Quality YAML/CEL Rule, Backtests it read-only against past Matches
-  in the Google Drive season folder and local Library, and edits the Rules File
-  in the robot-code Deploy Directory. Use when turning a match failure, fault,
-  or wpilog signal into a Rule, tuning thresholds with Backtest, or when the
-  user mentions "distill rule", "add a rule", "backtest a rule", or "/distill-rule".
+description: Call to turn a match failure, fault, or signal into a Penguin Quality rule.
 ---
 
 # Distill Rule
