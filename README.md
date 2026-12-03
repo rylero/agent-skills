@@ -9,7 +9,7 @@ Canonical files live in this repo. On a machine they are linked into:
 | Cursor (both surfaces) | `~/.agents/skills` → `skills/` |
 | Claude Code | `~/.claude/skills/<name>` → `skills/<name>` |
 
-Cursor-only skills (currently `council`) stay in `~/.cursor/skills` and are not in this repo.
+Cursor IDE subagents for `/council` stay in `~/.cursor/agents` and are not in this repo.
 
 ## Install
 
@@ -33,6 +33,7 @@ Re-run the installer after pulling new skills so Claude Code gets a junction per
 
 | Skill | Use |
 | --- | --- |
+| `council` | Multi-model council (T3 or Cursor IDE) |
 | `chiefdelphi` | Research FRC design questions on Chief Delphi |
 | `distill-rule` | Turn a robot failure or telemetry field into a Penguin Quality rule |
 | `frc-code-quality` | FRC robot-code doctrine (tests, IO, coordinators) |
