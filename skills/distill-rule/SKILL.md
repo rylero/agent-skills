@@ -37,7 +37,14 @@ Read `<deploy_directory>/rules.yaml` and `<deploy_directory>/names.yaml` to see 
 - Check `<deploy_directory>/names.yaml` and the robot repo's Java/Kotlin sources for exact AdvantageKit / NT4 signal paths.
 - If uncertain of the exact field path or behavior during a known Failure Match, inspect the `.wpilog` with `/scope` before drafting the Rule.
 
-### 3. Draft a candidate Rule
+### 3. Check for overlapping Rules
+
+- Search `<deploy_directory>/rules.yaml` for any Rule that already watches the same field(s) or the same Failure.
+- If one exists, Backtest it first (`--deploy <deploy_directory> --rule-id <existing_id>`) to see whether it is already catching the Failure, missing it, or broken (e.g. Red on every Match from missing fields or single-loop glitches).
+- Prefer tuning the existing Rule in place and keeping its `id` so Report history lines up. Add a new Rule only when it targets a distinct Failure.
+- If a new Rule supersedes an existing one, ask the user before removing the old Rule. Never silently delete or rewrite an unrelated Rule.
+
+### 4. Draft a candidate Rule
 
 Choose a named check (single-pass cached measurement) and either `op`/`value` or an optional CEL `expr:` (never both on the same Rule):
 
@@ -55,7 +62,7 @@ Rule options:
 - `on_missing`: `fail` (default) | `skip`
 - `note`: short pit-crew action to take when Red
 
-### 4. Backtest against past Matches (read-only)
+### 5. Backtest against past Matches (read-only)
 
 Run the release binary (build once with `cargo build --release` in `C:/Users/ryan/Dev/PenguinQuality` if missing):
 
@@ -72,7 +79,7 @@ Useful filters:
 - `--season-only` / `--library-only`
 - `--rule-file <tmp.yaml>` for multi-line or multi-field candidate Rules
 
-### 5. Tune the threshold using the measured distribution
+### 6. Tune the threshold using the measured distribution
 
 Inspect the Backtest JSON/summary:
 1. Check `red / total` (`red_pct`) and `stats` (`min`, `p50`, `p90`, `max`).
@@ -80,9 +87,9 @@ Inspect the Backtest JSON/summary:
 3. Check if healthy Matches are tripping false Reds — if so, refine the threshold or add a CEL guard (e.g. `bad_s < 0.25` to ignore single-loop camera glitches, or `value >= 8.0 && delta > -4.5`).
 4. Re-run Backtest after each tweak until the Red set matches real pit-actionable Failures. Show the user the final Red rate, which Matches Redded, and the measured `min / p50 / p90 / max` values.
 
-### 6. Edit the Deploy Directory Rules File and verify
+### 7. Edit the Deploy Directory Rules File and verify
 
-1. Add the tuned Rule to `<deploy_directory>/rules.yaml` (and add a pit-crew alias to `<deploy_directory>/names.yaml` if the field is new).
+1. Add the tuned Rule to `<deploy_directory>/rules.yaml`, or update the existing Rule in place per step 3 (and add a pit-crew alias to `<deploy_directory>/names.yaml` if the field is new).
 2. Validate compilation and results against the live Deploy Directory:
 
 ```powershell
